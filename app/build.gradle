@@ -1,0 +1,56 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Address of your live site (no trailing slash). Override with env var SITE_URL.
+def siteUrl = (System.getenv('SITE_URL') ?: 'https://nemeats.ph/metromarket').trim()
+while (siteUrl.endsWith('/')) { siteUrl = siteUrl.substring(0, siteUrl.length() - 1) }
+
+def runNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+
+android {
+    namespace 'com.metromarket.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.metromarket.rider'
+        minSdk 24
+        targetSdk 34
+        versionCode runNumber
+        versionName "1.0.${runNumber}"
+        buildConfigField 'String', 'SITE_URL', "\"${siteUrl}\""
+        buildConfigField 'String', 'START_PATH', '"/rider/"'
+        resValue 'string', 'app_name', 'Metro Rider'
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    // Fixed keystore => every build is signed the same way, so new APKs install over old ones.
+    // To use your own: set KEYSTORE_FILE / KEYSTORE_PASSWORD / KEY_ALIAS / KEY_PASSWORD.
+    signingConfigs {
+        release {
+            storeFile file(System.getenv('KEYSTORE_FILE') ?: "${rootDir}/release.keystore")
+            storePassword System.getenv('KEYSTORE_PASSWORD') ?: 'metromarket'
+            keyAlias System.getenv('KEY_ALIAS') ?: 'metromarket'
+            keyPassword System.getenv('KEY_PASSWORD') ?: 'metromarket'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="offline_title">No connection</string>
+    <string name="offline_text">Please check your internet and try again.</string>
+    <string name="retry">Try again</string>
+    <string name="no_app">No app found to open this link</string>
+    <string name="downloading">Downloading…</string>
+    <string name="online_title">Metro Rider is online</string>
+    <string name="online_text">Keeping GPS and new-order alerts running. Tap to open.</string>
+</resources>
