@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "526724191318",
+    "project_id": "metro-8139b",
+    "storage_bucket": "metro-8139b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:526724191318:android:9ae44dea0a57e7a72f57f7",
+        "android_client_info": {
+          "package_name": "com.metromarket.rider"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAiBgpRMruKCs62ZeYA3V0Ueyat8NNIkWQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
