@@ -3,7 +3,7 @@ plugins {
 }
 
 // Address of your live site (no trailing slash). Override with env var SITE_URL.
-def siteUrl = (System.getenv('SITE_URL') ?: 'https://nemeats.ph/metromarket').trim()
+def siteUrl = (System.getenv('SITE_URL') ?: 'https://nemeats.ph/eds').trim()
 while (siteUrl.endsWith('/')) { siteUrl = siteUrl.substring(0, siteUrl.length() - 1) }
 
 def runNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
