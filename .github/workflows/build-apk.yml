@@ -9,7 +9,7 @@ on:
       site_url:
         description: 'Live site address (no trailing slash)'
         required: false
-        default: 'https://nemeats.ph/metromarket'
+        default: 'https://nemeats.ph/eds'
 
 permissions:
   contents: write
