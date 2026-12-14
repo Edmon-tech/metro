@@ -1,7 +1,7 @@
 # Metro Rider – Android APK
 
 Android app for Metro Market **riders**. It opens the rider login/dashboard of your live site
-(`https://nemeats.ph/metromarket/rider/`) and keeps working with the screen off.
+(`https://nemeats.ph/eds/rider/`) and keeps working with the screen off.
 
 ## Get the APK
 1. Create a new GitHub repository and upload everything in this folder (keep the `.github` folder).
